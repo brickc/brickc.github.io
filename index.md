@@ -114,13 +114,13 @@ I consult for companies, universities, and governments with clients such as the 
 
 ## Publications
 
-[**All publications**](/publications)
+[**CV**](/cv.pdf)
+
+[**All Papers**](/publications)
 
 [**Google Scholar**](https://scholar.google.co.uk/citations?hl=en&user=MeoqEYgAAAAJ&view_op=list_works&sortby=pubdate)
 
 [**Societal Impact**](https://www.altmetric.com/explorer/report/d26a06af-73f4-4779-bfbd-8d246fd62531)
-
-[**CV**](/cv.pdf)
 
 </div>
 <div class="col c10" markdown="1">
