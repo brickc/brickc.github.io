@@ -39,7 +39,7 @@ Our lab studies how individuals and organizations respond to collective-action p
 </div>
 <div class="col c10 grants" markdown="1">
 
-2026 – 30 NWO-KIC: *R3CYCLE, Circular textile economy (€2,509,280)*
+2026 – 30 NWO-KIC: [*R³CIRCLE*](https://www.nwo.nl/en/nwo_project/230025) *Circular textile economy (€2,509,280)*
 
 2026 – 27 NWO Sustainable Science Fund: *Aviation benchmarking in Dutch universities (€50,000)*
 
