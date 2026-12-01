@@ -30,6 +30,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       publish: ${{ steps.decide.outputs.publish }}
+      supervision: ${{ steps.sup.outcome }}
     steps:
       - uses: actions/checkout@v5
 
@@ -44,6 +45,13 @@ jobs:
 
       - name: Update publications from CV
         run: python3 scripts/update_publications.py "$RUNNER_TEMP/cv.docx" _includes/publications.html
+
+      # If this step fails, the last good supervision list stays on the site and the run is
+      # marked as failed at the end (after publishing), so GitHub emails you.
+      - name: Update supervision from CV
+        id: sup
+        continue-on-error: true
+        run: python3 scripts/update_supervision.py "$RUNNER_TEMP/cv.docx" _includes/supervision.html
 
       # cv.pdf is only regenerated when the .docx on Dropbox has changed
       # (cv.sha256 records which version the current PDF was made from).
@@ -66,7 +74,7 @@ jobs:
       - name: Commit if the CV or publications changed
         id: commit
         run: |
-          git add -A _includes/publications.html _includes/publications-recent.html cv.pdf cv.sha256
+          git add -A _includes/publications.html _includes/publications-recent.html _includes/supervision.html cv.pdf cv.sha256
           if git diff --cached --quiet; then echo "No changes."; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           echo "changed=true" >> "$GITHUB_OUTPUT"
           git config user.name "CV sync"
@@ -115,3 +123,13 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # Step 4: report a failed supervision update (the rest of the site still publishes)
+  report:
+    needs: [sync, deploy]
+    if: always() && needs.sync.outputs.supervision == 'failure'
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          echo "::error::The supervision section could not be read from the CV (see the 'Update supervision from CV' step). The site kept the previous version."
+          exit 1

@@ -18,6 +18,10 @@ between the "Peer-Reviewed Publications" and "Media Coverage" headings, and writ
 - When the CV on Dropbox changes, the job also converts it to PDF and publishes it at `/cv.pdf`
   (the CV links in the menu and on the front page). Fonts: Times New Roman is replaced by the
   metrically identical Liberation Serif, so the layout is unchanged.
+- The same run also copies the "PhD Supervision" and "Postdoc Supervision" tables from the CV into
+  `_includes/supervision.html` (shown under Teaching and Supervising). A row with only a label, such as
+  "Completed", becomes a subheading; email links are dropped. If those headings or tables change shape,
+  the site keeps the previous list and the run is marked as failed so GitHub emails you.
 - To update right away: *Actions* tab > *Update and publish site* > *Run workflow*.
 - Dropbox `dl=0` PDF links are rewritten to `raw=1` so PDFs open in the browser.
 - Keep overwriting the same Dropbox file (`Brick-CV.docx`) so the link never changes. If the link
