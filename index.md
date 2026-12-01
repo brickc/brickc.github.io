@@ -84,7 +84,7 @@ I teach in BSc *Social Psychology*, BSc *Politics, Psychology, Law & Economics*,
 <div class="row">
 <div class="col c2" markdown="1">
 
-## Policy Impact and Consulting
+## Policy and Consulting
 
 </div>
 <div class="col c6" markdown="1">
