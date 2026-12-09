@@ -56,7 +56,10 @@ for title, label in SECTIONS:
             if not any(texts):
                 continue
             if len(cells) == 1 or not texts[1]:      # a label row, e.g. "Completed"
-                parts.append(f'<h4>{texts[0]}</h4>')
+                sub = texts[0]
+                if title.startswith('PhD') and 'phd' not in sub.lower():
+                    sub += ' PhDs'                   # "Completed" -> "Completed PhDs"
+                parts.append(f'<h3>{sub}</h3>')
                 continue
             parts.append(f'<p>{texts[0]} {cell_html(cells[1])}</p>')
             n_rows += 1
